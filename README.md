@@ -231,3 +231,19 @@ See [architecture](docs/ARCHITECTURE.md) for algorithm details, constraints and 
 **v1.1.0:** the accepted v1.0.0 one-shot prefix picker and native editor now include the owner's specifically requested color emoji support, automatic OKLCH accents, customizable colors, and saved entry order. Existing clipboard, floating-window, and schema-v1 behavior remain intact. Other feature ideas (tray, persistent daemon, Lexwright integration, automatic typing, generalized actions) remain out of scope. See [ROADMAP.md](ROADMAP.md) for the limited request and evidence.
 
 MIT licensed; see [LICENSE](LICENSE).
+
+## Nix
+
+The repository provides a Linux package, an app, a development shell, and
+a package build check. From a checkout
+
+```sh
+rom build .#trievium
+nix run .#trievium
+nix develop
+nix flake check
+```
+
+Other flakes can pin `github:sguzman/trievium` as an input and use
+`inputs.trievium.packages.${system}.default`. Commit the consuming
+flake's lockfile to retain the selected revision.
